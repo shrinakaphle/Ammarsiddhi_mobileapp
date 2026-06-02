@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "553603084557",
+    "firebase_url": "https://agri-ecommerce-1efdd-default-rtdb.firebaseio.com",
+    "project_id": "agri-ecommerce-1efdd",
+    "storage_bucket": "agri-ecommerce-1efdd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:553603084557:android:42be0bdec1f3e726518044",
+        "android_client_info": {
+          "package_name": "com.example.ammarsiddhi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQI2JN0Hl6EMWqF4x06K0y2Cm2Ul2io7c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
