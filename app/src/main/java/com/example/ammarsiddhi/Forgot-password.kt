@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.ammarsiddhi.ui.theme.AmmarsiddhiTheme
 import com.example.ammarsiddhi.ui.theme.GREEN
 
-class `Forgot-password` : ComponentActivity() {
+class ForgotPasswordActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

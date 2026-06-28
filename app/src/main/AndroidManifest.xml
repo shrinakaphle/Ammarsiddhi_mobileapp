@@ -12,6 +12,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ammarsiddhi">
         <activity
+            android:name=".UserHome"
+            android:exported="false"
+            android:label="@string/title_activity_user_home"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
             android:name=".Splashscreen"
             android:exported="true"
             android:label="@string/title_activity_splashscreen"
@@ -28,7 +33,7 @@
             android:label="@string/title_activity_dashboard"
             android:theme="@style/Theme.Ammarsiddhi" />
         <activity
-            android:name=".`Forgot-password`"
+            android:name=".ForgotPasswordActivity"
             android:exported="false"
             android:label="@string/title_activity_forgotpassword"
             android:theme="@style/Theme.Ammarsiddhi" />

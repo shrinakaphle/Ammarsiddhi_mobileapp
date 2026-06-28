@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.example.ammarsiddhi.model.UserModel
 import com.example.ammarsiddhi.repo.UserRepo
 
-class UserViewModel(val repo: UserRepo) : ViewModel()  {
+class UserViewModel(val repo: UserRepo) : ViewModel() {
     fun login(
         email: String,
         password: String,
@@ -34,7 +34,7 @@ class UserViewModel(val repo: UserRepo) : ViewModel()  {
     val loading: MutableLiveData<Boolean> get() = _loading
     private val _users = MutableLiveData<UserModel?>()
     val users: MutableLiveData<UserModel?> get() = _users
-    fun getUserById(id: String, ) {
+    fun getUserById(id: String) {
         _loading.value = true
         repo.getUserById(id) { success, message, data ->
             if (success) {
@@ -63,18 +63,18 @@ class UserViewModel(val repo: UserRepo) : ViewModel()  {
             }
 
         }
-
-        fun logout(callback: (Boolean, String) -> Unit) {
-            repo.logout(callback)
-        }
-
-        fun deleteUser(id: String, callback: (Boolean, String) -> Unit) {
-            repo.deleteUser(id, callback)
-        }
     }
+
+    fun logout(callback: (Boolean, String) -> Unit) {
+        repo.logout(callback)
+    }
+
+    fun deleteUser(id: String, callback: (Boolean, String) -> Unit) {
+        repo.deleteUser(id, callback)
+    }
+
     fun confirmPassword(password: String, confirmPassword: String, callback: (Boolean, String) -> Unit) {
         repo.confirmPassword(password, confirmPassword, callback)
     }
+
 }
-
-

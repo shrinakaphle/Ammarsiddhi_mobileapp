@@ -25,6 +25,11 @@ class Dashboard : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        setContent {
+            AmmarsiddhiTheme {
+                DashboardScreen()
+            }
+        }
 
         }
     }

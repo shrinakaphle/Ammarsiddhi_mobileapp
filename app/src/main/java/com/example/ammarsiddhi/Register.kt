@@ -3,7 +3,9 @@ package com.example.ammarsiddhi
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -46,6 +48,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ammarsiddhi.Viewmodel.UserViewModel
+import com.example.ammarsiddhi.model.UserModel
+import com.example.ammarsiddhi.repo.UserRepoImpl
 import com.example.ammarsiddhi.ui.theme.AmmarsiddhiTheme
 import com.example.ammarsiddhi.ui.theme.GREEN
 
@@ -69,6 +74,7 @@ fun RegisterScreen() {
     var visibility by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val activity = context.findActivity()
+    val userViewModel=remember { UserViewModel(UserRepoImpl()) }
 
     Column(
         modifier = Modifier
@@ -258,14 +264,95 @@ fun RegisterScreen() {
 
         ElevatedButton(
             onClick = {
-                val sharedPreferences = context.getSharedPreferences("User", Context.MODE_PRIVATE)
-                val editor = sharedPreferences.edit()
-                editor.putString("FullName", fullName)
-                editor.putString("Email", email)
-                editor.putString("PhoneNumber", phonenumber)
-                editor.putString("Password", password)
-                editor.putString("ConfirmPassword", ConfirmPassword)
-                editor.apply()
+
+                if (fullName.isEmpty() ||
+                    email.isEmpty() ||
+                    phonenumber.isEmpty() ||
+                    password.isEmpty() ||
+                    ConfirmPassword.isEmpty()
+                ) {
+                    Toast.makeText(
+                        context,
+                        "Please fill all fields",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@ElevatedButton
+                }
+
+                if (!checked) {
+                    Toast.makeText(
+                        context,
+                        "Please accept Terms & Conditions",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@ElevatedButton
+                }
+
+                userViewModel.confirmPassword(
+                    password,
+                    ConfirmPassword
+                ) { success, message ->
+
+                    if (success) {
+
+                        userViewModel.register(
+                            email,
+                            password
+                        ) { registerSuccess, registerMessage, uid ->
+
+                            if (registerSuccess) {
+
+                                val user = UserModel(
+                                    id = uid,
+                                    fullName = fullName,
+                                    email = email,
+                                    phoneNumber = phonenumber,
+                                    role = "user"
+                                )
+
+                                userViewModel.addUser(
+                                    uid,
+                                    user
+                                ) { addSuccess, addMessage ->
+
+                                    Toast.makeText(
+                                        context,
+                                        addMessage,
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    if (addSuccess) {
+                                        context.startActivity(
+                                            Intent(context, Login::class.java)
+                                        )
+
+                                        activity?.finish()
+                                    }
+                                }
+
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    registerMessage,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+
+                        }
+
+                    } else {
+
+                        Toast.makeText(
+                            context,
+                            message,
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                    }
+
+                }
+
+
             },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 25.dp)
                 .height(50.dp),

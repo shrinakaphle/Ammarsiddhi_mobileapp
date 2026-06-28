@@ -5,8 +5,7 @@ class UserModel (
       val fullName : String="",
       val email : String="",
       val phoneNumber : String="",
-      val password : String="",
-      val confirmPassword : String=""
+      val role:String ="user"
 ){
     fun toMap():Map<String,Any>{
         return mapOf(
@@ -14,8 +13,7 @@ class UserModel (
             "fullName" to fullName,
             "email" to email,
             "phoneNumber" to phoneNumber,
-            "password" to password,
-            "confirmPassword" to confirmPassword
+            "role" to role
         )
     }
 }

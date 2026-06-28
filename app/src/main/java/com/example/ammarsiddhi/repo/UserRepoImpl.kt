@@ -1,5 +1,6 @@
 package com.example.ammarsiddhi.repo
 
+import android.util.Log
 import com.example.ammarsiddhi.model.UserModel
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
@@ -92,18 +93,22 @@ class UserRepoImpl:UserRepo {
         id: String,
         callback: (Boolean, String, UserModel?) -> Unit
     ) {
-        ref.child(id ).addValueEventListener(object : ValueEventListener {
+        ref.child(id ).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
+                Log.d("LOGIN_DEBUG", "Snapshot exists = ${snapshot.exists()}")
                 if (snapshot.exists()) {
                     val user = snapshot.getValue(UserModel::class.java)
-//                   if (user!=null){
-//                       callback(true,"User found",user)
-//                   }else{
-//                       callback(false,"User not found",null)
+                    Log.d("LOGIN_DEBUG", "User = $user")
+                    if (user != null) {
+                        callback(true, "User found", user)
+                    } else {
+                        Log.d("LOGIN_DEBUG", "User not found")
+                        callback(false, "User not found", null)
 //                   }
 
 
-                    user.let { callback(true, "User fetched successfully", it) }
+                        user.let { callback(true, "User fetched successfully", it) }
+                    }
                 }
             }
 

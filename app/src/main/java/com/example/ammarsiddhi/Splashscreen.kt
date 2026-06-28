@@ -28,12 +28,17 @@ import androidx.compose.ui.unit.sp
 import com.example.ammarsiddhi.ui.theme.AmmarsiddhiTheme
 import com.example.ammarsiddhi.ui.theme.GREEN
 import kotlinx.coroutines.delay
+import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
 
 class Splashscreen : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            AmmarsiddhiTheme {
+                SplashScreen()
+            }
 
         }
     }
@@ -41,11 +46,16 @@ class Splashscreen : ComponentActivity() {
 
 @Composable
 fun SplashScreen() {
-//    val context= LocalContext.current
+   val context= LocalContext.current
 ////   val activity =context.findActivity()
     LaunchedEffect(key1 = Unit) {
         delay(3000)
-//        val sharedPreferences=context.getSharedPreferences("User",Context.MODE_PRIVATE)
+
+        context.startActivity(
+            Intent(context, Login::class.java)
+        )
+
+        (context as ComponentActivity).finish()
 
     }
     Column(modifier=Modifier.fillMaxSize(),
