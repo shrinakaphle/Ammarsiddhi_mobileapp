@@ -1,5 +1,6 @@
 package com.example.ammarsiddhi
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,12 +14,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -27,9 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ammarsiddhi.ui.theme.AmmarsiddhiTheme
 import com.example.ammarsiddhi.ui.theme.GREEN
+import com.example.ammarsiddhi.utils.findActivity
 import kotlinx.coroutines.delay
-import androidx.compose.ui.platform.LocalContext
-import android.content.Intent
 
 class Splashscreen : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,33 +39,28 @@ class Splashscreen : ComponentActivity() {
             AmmarsiddhiTheme {
                 SplashScreen()
             }
-
         }
     }
 }
 
 @Composable
 fun SplashScreen() {
-   val context= LocalContext.current
-////   val activity =context.findActivity()
+    val context = LocalContext.current
     LaunchedEffect(key1 = Unit) {
         delay(3000)
-
-        context.startActivity(
-            Intent(context, Login::class.java)
-        )
-
-        (context as ComponentActivity).finish()
-
+        context.startActivity(Intent(context, Login::class.java))
+        context.findActivity()?.finish()
     }
-    Column(modifier=Modifier.fillMaxSize(),
+    Column(
+        modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally)
-    {
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Image(
             painter = painterResource(R.drawable.feedlogo),
-            contentDescription =null,
-            modifier= Modifier.height(200.dp).width(200.dp))
+            contentDescription = null,
+            modifier = Modifier.height(200.dp).width(200.dp)
+        )
         CircularProgressIndicator()
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -88,10 +83,8 @@ fun SplashScreen() {
         )
 
         Spacer(modifier = Modifier.height(20.dp))
-
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

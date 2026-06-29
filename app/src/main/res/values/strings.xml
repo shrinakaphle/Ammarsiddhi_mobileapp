@@ -6,4 +6,7 @@
     <string name="title_activity_dashboard">Dashboard</string>
     <string name="title_activity_splashscreen">Splashscreen</string>
     <string name="title_activity_user_home">User Home</string>
+    <string name="title_activity_add_category">AddCategoryActivity</string>
+    <string name="title_activity_category_list">CategoryListActivity</string>
+    <string name="title_activity_edit_category">EditCategoryActivity</string>
 </resources>

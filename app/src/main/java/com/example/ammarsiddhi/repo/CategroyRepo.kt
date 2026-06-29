@@ -2,7 +2,7 @@ package com.example.ammarsiddhi.repo
 
 import com.example.ammarsiddhi.model.CategoryModel
 
-interface CategroyRepo {
+interface CategoryRepo {
 
     fun addCategory(
         model: CategoryModel,

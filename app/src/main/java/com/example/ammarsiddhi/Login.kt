@@ -221,7 +221,13 @@ fun LoginScreen() {
                 horizontalArrangement = Arrangement.End
             ) {
                 Text(
-                    text = "Forgot Password?", style = TextStyle(
+                    text = "Forgot Password?",
+                    modifier = Modifier.clickable {
+                        context.startActivity(
+                            Intent(context, ForgotPasswordActivity::class.java)
+                        )
+                    },
+                    style = TextStyle(
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         color = GREEN,

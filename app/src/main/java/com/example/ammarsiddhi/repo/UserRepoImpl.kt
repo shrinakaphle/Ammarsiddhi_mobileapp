@@ -42,14 +42,12 @@ class UserRepoImpl:UserRepo {
                 }
             }
     }
-    //crud ko create
+    
     override fun addUser(
         id: String,
         model: UserModel,
         callback: (Boolean, String) -> Unit
     ) {
-        //to auto generate id
-        //val id = ref.push().key.toString()
         ref.child(id).setValue(model).addOnCompleteListener {
             if(it.isSuccessful){
                 callback(true,"User added successfully")
@@ -66,15 +64,12 @@ class UserRepoImpl:UserRepo {
     ) {
         ref.child(id).updateChildren(model.toMap()).addOnCompleteListener {
             if(it.isSuccessful){
-                callback(true,"User added successfully")
+                callback(true,"User updated successfully")
             }else{
                 callback(false,"${it.exception?.message}")
             }
         }
     }
-
-
-
 
     override fun forgetPassword(
         email: String,
@@ -93,7 +88,7 @@ class UserRepoImpl:UserRepo {
         id: String,
         callback: (Boolean, String, UserModel?) -> Unit
     ) {
-        ref.child(id ).addListenerForSingleValueEvent(object : ValueEventListener {
+        ref.child(id).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 Log.d("LOGIN_DEBUG", "Snapshot exists = ${snapshot.exists()}")
                 if (snapshot.exists()) {
@@ -102,13 +97,12 @@ class UserRepoImpl:UserRepo {
                     if (user != null) {
                         callback(true, "User found", user)
                     } else {
-                        Log.d("LOGIN_DEBUG", "User not found")
-                        callback(false, "User not found", null)
-//                   }
-
-
-                        user.let { callback(true, "User fetched successfully", it) }
+                        Log.d("LOGIN_DEBUG", "User data is null")
+                        callback(false, "User data is null", null)
                     }
+                } else {
+                    Log.d("LOGIN_DEBUG", "User not found")
+                    callback(false, "User not found", null)
                 }
             }
 
@@ -119,7 +113,7 @@ class UserRepoImpl:UserRepo {
     }
 
     override fun getAllUser(callback: (Boolean, String, List<UserModel?>) -> Unit) {
-        ref.addValueEventListener(object  : ValueEventListener{
+        ref.addValueEventListener(object : ValueEventListener{
             override fun onDataChange(snapshot: DataSnapshot) {
                 if(snapshot.exists()){
                     val allUsers = mutableListOf<UserModel>()
@@ -130,6 +124,8 @@ class UserRepoImpl:UserRepo {
                         }
                     }
                     callback(true,"fetched",allUsers)
+                } else {
+                    callback(true, "No users found", emptyList())
                 }
             }
 
@@ -145,7 +141,6 @@ class UserRepoImpl:UserRepo {
             callback(true, "Logout successful")
         } catch (e: Exception) {
             callback(false, e.toString())
-
         }
     }
 
@@ -173,13 +168,4 @@ class UserRepoImpl:UserRepo {
             callback(false,"Password not matched")
         }
     }
-
 }
-
-
-
-
-
-
-
-
