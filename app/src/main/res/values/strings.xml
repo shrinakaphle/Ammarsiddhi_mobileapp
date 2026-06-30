@@ -9,4 +9,6 @@
     <string name="title_activity_add_category">AddCategoryActivity</string>
     <string name="title_activity_category_list">CategoryListActivity</string>
     <string name="title_activity_edit_category">EditCategoryActivity</string>
+    <string name="title_activity_add_product">AddProductActivity</string>
+    <string name="title_activity_product_list">ProductListActivity</string>
 </resources>

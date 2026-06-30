@@ -13,6 +13,29 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ammarsiddhi">
         <activity
+            android:name=".ProductListActivity"
+            android:exported="true"
+            android:label="@string/title_activity_product_list"
+            android:theme="@style/Theme.Ammarsiddhi" >
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".AddProductActivity"
+            android:exported="true"
+            android:label="@string/title_activity_add_product"
+            android:theme="@style/Theme.Ammarsiddhi">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".EditCategoryActivity"
             android:exported="false"
             android:label="@string/title_activity_edit_category"
