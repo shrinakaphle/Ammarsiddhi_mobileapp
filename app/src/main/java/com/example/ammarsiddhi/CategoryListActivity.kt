@@ -229,14 +229,29 @@ fun CategoryCard(
 
         Column {
 
-            AsyncImage(
-                model = category.imageUrl,
-                contentDescription = null,
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(190.dp),
-                contentScale = ContentScale.Crop
-            )
+                    .height(210.dp),
+                shape = RoundedCornerShape(
+                    topStart = 20.dp,
+                    topEnd = 20.dp
+                ),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFF5F5F5)
+                )
+            ) {
+
+                AsyncImage(
+                    model = category.imageUrl,
+                    contentDescription = category.categoryName,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp),
+                    contentScale = ContentScale.Fit
+                )
+
+            }
 
             Column(
                 modifier = Modifier.padding(16.dp)

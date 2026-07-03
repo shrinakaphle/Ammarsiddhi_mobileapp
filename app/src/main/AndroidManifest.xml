@@ -13,17 +13,66 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Ammarsiddhi">
         <activity
+            android:name=".AdminOrderDetailsActivity"
+            android:exported="false"
+            android:label="Admin Order Details"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".AdminOrderListActivity"
+            android:exported="false"
+            android:label="@string/title_activity_admin_order_list"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".AboutUsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_about_us"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".ProductDetailsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_product_details"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".UserProfileActivity"
+            android:exported="false"
+            android:label="@string/title_activity_user_profile"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".OrderDetailsActivity"
+            android:exported="false"
+            android:label="@string/title_activity_order_details"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".MyOrdersActivity"
+            android:exported="false"
+            android:label="@string/title_activity_my_orders"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".CheckoutActivity"
+            android:exported="false"
+            android:label="@string/title_activity_checkout"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".CartActivity"
+            android:exported="false"
+            android:label="@string/title_activity_cart"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
+            android:name=".CategoryProductActivity"
+            android:exported="false"
+            android:label="@string/title_activity_category_product"
+            android:theme="@style/Theme.Ammarsiddhi" />
+        <activity
             android:name=".ProductListActivity"
             android:exported="true"
             android:label="@string/title_activity_product_list"
-            android:theme="@style/Theme.Ammarsiddhi" >
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
+            android:theme="@style/Theme.Ammarsiddhi">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
-
         <activity
             android:name=".AddProductActivity"
             android:exported="true"

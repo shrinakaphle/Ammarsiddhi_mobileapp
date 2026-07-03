@@ -11,4 +11,13 @@
     <string name="title_activity_edit_category">EditCategoryActivity</string>
     <string name="title_activity_add_product">AddProductActivity</string>
     <string name="title_activity_product_list">ProductListActivity</string>
+    <string name="title_activity_category_product">CategoryProductActivity</string>
+    <string name="title_activity_cart">CartActivity</string>
+    <string name="title_activity_checkout">CheckoutActivity</string>
+    <string name="title_activity_my_orders">MyOrdersActivity</string>
+    <string name="title_activity_order_details">OrderDetailsActivity</string>
+    <string name="title_activity_user_profile">UserProfileActivity</string>
+    <string name="title_activity_product_details">ProductDetailsActivity</string>
+    <string name="title_activity_about_us">AboutUsActivity</string>
+    <string name="title_activity_admin_order_list">AdminOrderListActivity</string>
 </resources>

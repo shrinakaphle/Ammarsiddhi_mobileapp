@@ -27,5 +27,9 @@ interface ProductRepo {
     fun getAllProducts(
         callback: (Boolean, List<ProductModel>?) -> Unit
     )
+    fun getProductsByCategory(
+        categoryId: String,
+        callback: (Boolean, List<ProductModel>?) -> Unit
+    )
 
 }

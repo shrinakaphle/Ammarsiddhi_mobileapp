@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -54,26 +55,29 @@ fun ProductCard(
             modifier = Modifier.fillMaxWidth()
         ) {
 
-            AsyncImage(
-
-                model = product.imageUrl,
-
-                contentDescription = null,
-
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(220.dp)
-                    .clip(
-                        RoundedCornerShape(
-                            topStart = 16.dp,
-                            topEnd = 16.dp
-                        )
-                    ),
+                    .height(220.dp),
+                shape = RoundedCornerShape(
+                    topStart = 16.dp,
+                    topEnd = 16.dp
+                ),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFFF8F8F8)
+                )
+            ) {
 
-                contentScale = ContentScale.Crop
+                AsyncImage(
+                    model = product.imageUrl,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp),
+                    contentScale = ContentScale.Fit
+                )
 
-            )
-
+            }
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

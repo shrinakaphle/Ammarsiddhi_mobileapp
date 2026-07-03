@@ -76,6 +76,34 @@ class ProductViewModel(
             } else {
                 _productList.value = emptyList()
             }
+
+
         }
+    }
+
+    fun getProductsByCategory(
+
+        categoryId: String
+
+    ) {
+
+        _loading.value = true
+
+        repo.getProductsByCategory(categoryId) { success, data ->
+
+            _loading.value = false
+
+            if (success) {
+
+                _productList.value = data ?: emptyList()
+
+            } else {
+
+                _productList.value = emptyList()
+
+            }
+
+        }
+
     }
 }

@@ -404,6 +404,11 @@ fun AddProductScreen() {
                                     isActive = isActive
 
                                 )
+                                Toast.makeText(
+                                    context,
+                                    "Price String = $price\nModel Price = ${model.price}",
+                                    Toast.LENGTH_LONG
+                                ).show()
 
                                 productViewModel.addProduct(model) { success, message ->
 

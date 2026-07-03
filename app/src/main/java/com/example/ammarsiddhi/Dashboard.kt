@@ -57,7 +57,7 @@ class Dashboard : ComponentActivity() {
                         startActivity(Intent(this, ProductListActivity::class.java))
                     },
                     onOrderClick = {
-                        // TODO: Navigate to Order Management
+                        startActivity(Intent(this, AdminOrderListActivity::class.java))
                     },
                     onUserClick = {
                         // TODO: Navigate to User Management
@@ -151,7 +151,7 @@ fun DashboardScreen(
             ) {
                 DashboardCard(
                     title = "Orders",
-                    subtitle = "Coming Soon",
+                    subtitle = "Manage Orders",
                     icon = Icons.Default.ShoppingCart,
                     modifier = Modifier.weight(1f),
                     onClick = onOrderClick
@@ -187,40 +187,23 @@ fun DashboardScreen(
             Spacer(modifier = Modifier.height(18.dp))
 
             Text(
-
                 text = "Ammarsiddhi Feed Management System",
-
                 modifier = Modifier.fillMaxWidth(),
-
                 textAlign = TextAlign.Center,
-
                 color = Color.Gray,
-
                 fontSize = 12.sp
-
             )
 
             Text(
-
                 text = "Version 1.0",
-
                 modifier = Modifier.fillMaxWidth(),
-
                 textAlign = TextAlign.Center,
-
                 color = Color.Gray,
-
                 fontSize = 11.sp
-
             )
             
             Spacer(modifier = Modifier.height(20.dp))
         }
-
-
-
-
-
     }
 
     if (showLogoutDialog) {

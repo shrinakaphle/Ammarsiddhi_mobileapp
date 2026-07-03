@@ -160,4 +160,52 @@ class ProductRepoImpl : ProductRepo {
 
     }
 
+
+    override fun getProductsByCategory(
+
+        categoryId: String,
+
+        callback: (Boolean, List<ProductModel>?) -> Unit
+
+    ) {
+
+        ref
+
+            .orderByChild("categoryId")
+
+            .equalTo(categoryId)
+
+            .addListenerForSingleValueEvent(
+
+                object : ValueEventListener {
+
+                    override fun onDataChange(snapshot: DataSnapshot) {
+
+                        val list = mutableListOf<ProductModel>()
+
+                        for (child in snapshot.children) {
+
+                            child.getValue(ProductModel::class.java)?.let {
+
+                                list.add(it)
+
+                            }
+
+                        }
+
+                        callback(true, list)
+
+                    }
+
+                    override fun onCancelled(error: DatabaseError) {
+
+                        callback(false, null)
+
+                    }
+
+                }
+
+            )
+
+    }
 }
